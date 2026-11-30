@@ -1,8 +1,9 @@
 import axios from "axios";
 
-let plantsDb = []
+export let plantsDb = []
 
-const url = 'db/data.json'
+const url = '/db/data.js'
+console.log('sasasa');
 
 export async function getData(){
   try {
