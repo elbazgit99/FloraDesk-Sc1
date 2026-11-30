@@ -7,7 +7,13 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-blue-700: oklch(48.8% 0.243 264.376);
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-green-500: oklch(72.3% 0.219 149.579);
+    --color-green-700: oklch(52.7% 0.154 150.069);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
   }
@@ -161,12 +167,166 @@
   }
 }
 @layer utilities {
-  .text-blue-700 {
-    color: var(--color-blue-700);
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-self-end {
+    justify-self: flex-end;
+  }
+  .justify-self-start {
+    justify-self: flex-start;
+  }
+  .bg-\[\#09090B\] {
+    background-color: #09090B;
+  }
+  .bg-green-500 {
+    background-color: var(--color-green-500);
+  }
+  .p-12 {
+    padding: calc(var(--spacing) * 12);
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-green-700 {
+    color: var(--color-green-700);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-white {
+    color: var(--color-white);
   }
 }
+@font-face {
+  font-family: StyreneB-Regular-Trial;
+  src: url(/fonts/StyreneB-Regular-Trial-BF63f6cbe9db1d5.otf);
+}
 * {
+  font-family: "StyreneB-Regular-Trial";
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+}
+.modalWrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #20202344;
+  justify-content: center;
+  align-items: center;
+}
+.modalForm {
+  background-color: #202023;
+  width: 90%;
+  max-width: 30rem;
+  padding: 2rem;
+  border-radius: 1rem;
+  color: white;
+}
+.modal-title {
+  margin-top: 0;
+}
+.modal-label {
+  display: block;
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+.modal-input, .modal-textarea {
+  width: 100%;
+  padding: 1rem;
+  background-color: #2A2A2D;
+  color: white;
+  border: 1px solid #545454;
+  border-radius: 5px;
+}
+.modal-textarea {
+  height: 8rem;
+}
+.ticket-details {
+  border: 1px solid #444;
+  border-radius: 7px;
+  margin-top: 1.5rem;
+  padding: 1rem;
+}
+.details-legend {
+  padding: 0 7px;
+  color: #aaa;
+}
+.details-row {
+  display: flex;
+  gap: 1rem;
+}
+.detail-label {
+  display: block;
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+.detail-select {
+  width: 100%;
+  padding: 11px;
+  background-color: #2A2A2D;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 5px;
+}
+.modal-btns, .backlogBtns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.modal-btn {
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  background-color: #2A2A2D;
+}
+#addBtn, #updateBtn {
+  background-color: #111113;
+}
+#HiddBtn, #HiddBacklogBtn {
+  background-color: #39393D;
+}
+.ticketCards {
+  display: flex;
+  justify-content: space-between;
+}
+input[type="checkbox"] {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: white;
+}
+input[type="checkbox"]:checked {
+  background-color: #6366f1;
+  border-color: #6366f1;
+}
+@media (max-width: 400px) {
+  .details-row {
+    flex-direction: column;
+    gap: 5px;
+  }
 }

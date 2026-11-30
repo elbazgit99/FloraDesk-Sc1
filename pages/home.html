@@ -3,9 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <script type="module" src="/app/UI/home.js"></script>
+  <link rel="stylesheet" href="/src/output.css">
+  <title>FloraDesk home</title>
 </head>
 <body>
-  
+  <h1>FloraDesk home</h1>
+
+  <main>
+     <section id="plantsModal" class="modalWrapper">
+      <form id="creatCardForm" class="modalForm">
+        <span>
+          <h2 id="modalTitle" class="modal-title">Add Plante</h2>
+          <small class="msg  text-red-700"></small>
+
+        </span>
+        <input type="hidden" id="hiddenId">
+
+        <label class="modal-label">Commen Name
+          <input id="nameInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
+        </label>
+
+        <label class="modal-label">Scientific Name
+          <input id="ScNameInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
+        </label>
+
+        <label class="modal-label">Description
+          <textarea id="descriptionInpt" class="modal-textarea" placeholder="Add a description..."></textarea>
+        </label>
+
+        <fieldset id="ticketDetails" class="ticket-details">
+          <legend id="detailsLegend" class="details-legend">
+            Ticket Details
+          </legend>
+
+          <div id="detailsRow" class="details-row">
+
+            <div id="statusItem" class="detail-item">
+              <label class="detail-label">Status
+                <select id="statusSelection" class="detail-select" required>
+                  <option value="" selected disabled>Status ...</option>
+                  <option value="todo">To Do</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="priorityItem" class="detail-item">
+              <label class="detail-label">Priority
+                <select id="prioritySelection" class="detail-select" required>
+                  <option value="" selected disabled>Priority ...</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+
+              </label>
+            </div>
+
+          </div>
+        </fieldset>
+
+        <span id="modalBtnsSpn" class="modal-btns">
+          <button id="addBtn" type="submit" class="modal-btn">Add</button>
+          <button id="HiddBtn" type="button" class="modal-btn">hidd</button>
+        </span>
+
+      </form>
+    </section>
+  </main>
 </body>
 </html>
