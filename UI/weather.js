@@ -1,2 +1,7 @@
-import * as Papi from '../API/plantsApi'
-import * as Wapi from '../API/weatherApi'
+import * as Papi from '../API/plantsApi.js'
+import * as Wapi from '../API/weatherApi.js'
+
+// async function weatherInit() {
+//   await Wapi.getData()
+  
+// }weatherInit()

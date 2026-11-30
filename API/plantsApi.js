@@ -8,9 +8,8 @@ const url = 'http://localhost:5173/db/data.json'
 export async function getData(){
   try {
     const {data} = await  axios.get(url)
-    console.log(data);
     
-    plantsDb = data
+    plantsDb = data.plants
     console.log(plantsDb);
     
     ui.displayPlants()
