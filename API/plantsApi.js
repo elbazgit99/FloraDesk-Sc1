@@ -1,18 +1,22 @@
 import axios from "axios";
+import * as ui from '../UI/home.js'
 
 export let plantsDb = []
 
-const url = '/db/data.js'
-console.log('sasasa');
+const url = 'http://localhost:5173/db/data.json'
 
 export async function getData(){
   try {
     const {data} = await  axios.get(url)
+    console.log(data);
+    
     plantsDb = data
     console.log(plantsDb);
     
+    ui.displayPlants()
     return plantsDb
-    
+
+
   } catch (error) {
     if (error.response) { //Server error (400 >>, 500)	error.response
       console.log(error.response.data);
@@ -26,3 +30,8 @@ export async function getData(){
     
   }
 }
+
+// export async searchData(){
+//   const {data} = await axios.get(url)
+  
+// }

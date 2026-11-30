@@ -13,7 +13,7 @@
 }
 
 .modalWrapper {
-    /* display: none; */
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
@@ -39,6 +39,7 @@
 }
 
 
+label,
 .modal-label {
     display: block;
     margin: 1rem 0 ;
