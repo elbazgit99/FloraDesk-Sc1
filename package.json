@@ -1,0 +1,25 @@
+{
+  "name": "floradesk-sentnence-croise",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "css": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elbazgit99/FloraDesk-Sc1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/elbazgit99/FloraDesk-Sc1/issues"
+  },
+  "homepage": "https://github.com/elbazgit99/FloraDesk-Sc1#readme",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
