@@ -3,7 +3,7 @@ import * as ui from '../UI/home.js'
 
 export let plantsDb = []
 
-const url = 'http://localhost:5173/db/data.json'
+const url = 'http://localhost:5173/server/data.json'
 
 export async function getData(){
   try {
