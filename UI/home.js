@@ -7,7 +7,6 @@ async function homeInit() {
 homeInit();
 
 const plantCardsWrapper = document.getElementById("plantCardsWrapper");
-
 export function displayPlants(plantsArr = Papi.plantsDb) {
   plantCardsWrapper.replaceChildren();
   console.log(plantsArr);
@@ -28,7 +27,6 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
     upperCardsDiv.append(badge, plantImg);
 
     //lower DIV
-
     const plantName = document.createElement("h5");
     plantName.textContent = plant.name;
     plantName.value = plant.name;
@@ -43,15 +41,15 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
 
     //STATISTICS SPAN
     const plantStatus = document.createElement("span");
-
+    plantStatus.classList = 'plantStatus '
     const plantStock = document.createElement("small");
-    plantStock.textContent = plant.quantity;
+    plantStock.textContent = `quantity:${plant.quantity}`
 
     const plantPrice = document.createElement("small");
-    plantPrice.textContent = plant.price;
+    plantPrice.textContent = `price:${plant.price}`
 
     const plantExposition = document.createElement("small");
-    plantExposition.textContent = plant.plantExposition;
+    plantExposition.textContent = `exposition:${plant.exposition}`
 
     plantStatus.append(plantStock, plantPrice, plantExposition);
     //STATISTICS SPAN
