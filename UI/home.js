@@ -7,7 +7,6 @@ async function homeInit() {
 homeInit();
 
 const plantCardsWrapper = document.getElementById("plantCardsWrapper");
-
 export function displayPlants(plantsArr = Papi.plantsDb) {
   plantCardsWrapper.replaceChildren();
 
@@ -34,12 +33,12 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
     plantName.value = plant.name;
     plantName.classList = "text-lg font-semibold text-white"
 
-    const plantScienName = document.createElement("small");
+    const plantScienName = document.createElement("small")
     plantScienName.textContent = plant.scientificName;
     plantScienName.value = plant.scientificName;
     plantScienName.classList = "text-sm italic text-zinc-400"
 
-    const plantCatrg = document.createElement("span");
+    const plantCatrg = document.createElement("span")
     plantCatrg.textContent = plant.category;
     plantCatrg.value = plant.category;
     plantCatrg.classList = "w-fit rounded-md bg-green-900/30 px-2 py-1 text-xs text-green-400"
@@ -48,13 +47,13 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
     plantStatus.classList = "mt-3 flex flex-col gap-2 text-sm text-zinc-300"
 
     const plantStock = document.createElement("small");
-    plantStock.textContent = plant.quantity;
+    plantStock.textContent = `quantity:${plant.quantity}`
 
     const plantPrice = document.createElement("small");
-    plantPrice.textContent = plant.price;
+    plantPrice.textContent = `price:${plant.price}`
 
     const plantExposition = document.createElement("small");
-    plantExposition.textContent = plant.plantExposition;
+    plantExposition.textContent = `exposition:${plant.exposition}`
 
     plantStatus.append(plantStock, plantPrice, plantExposition);
     //STATISTICS SPAN

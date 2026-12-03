@@ -30,7 +30,4 @@ export async function getData(){
   }
 }
 
-// export async searchData(){
-//   const {data} = await axios.get(url)
-  
-// }
+//
