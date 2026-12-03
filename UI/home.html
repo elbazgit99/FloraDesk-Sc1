@@ -10,12 +10,12 @@
   <title>FloraDesk home</title>
 </head>
 
-<body class="bg-[#09090B] col text-white p-12">
+<body class="min-h-screen bg-[#09090B] p-6 text-white md:p-10">
 
   <h1>FloraDesk home</h1>
 
   <main class="homeMain">
-    <section id="plantsModal" class="modalWrapper">
+    <section id="plantsModal" class="modalWrapper mx-auto w-full max-w-[350] space-y-6">
       <form id="creatCardForm" class="modalForm">
         <span>
           <h2 id="modalTitle" class="modal-title">Add Plante</h2>
@@ -77,25 +77,26 @@
       </form>
     </section>
 
-    <section id="dachboard" class="grid grid-cols-4">
-      <div>
-        <small>items in stock</small>
-        <span>25</span>
+    <section id="dachboard" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">items in stock</p>
+        <span class="mt-2 text-3xl font-bold text-green-400">25</span>
+      </div>
+      
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">units in stock</p>
+        <span class="mt-2 text-3xl font-bold text-green-400">168</span>
       </div>
 
-      <div>
-        <small>units in stock</small>
-        <span>168</span>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">inventory value</p>
+        <span class="mt-2 text-3xl font-bold text-green-400">16 850</span>
       </div>
 
-      <div>
-        <small>inventory value</small>
-        <span>16 850</span>
-      </div>
-
-      <div>
-        <small>in-stock review >5</small>
-        <span>4</span>
+      <div class="rounded-xl border border-zinc-800 bg-zinc-900 p-5 transition hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">in-stock review >5</p>
+        <span class="mt-2 text-3xl font-bold text-green-400">4</span>
       </div>
     </section>
 
@@ -138,7 +139,7 @@
       <small>12 plates displayed out of 120</small>
     </section>
 
-    <section id="plantCardsWrapper" class="grid grid-cols-5 gap-2">
+    <section id="plantCardsWrapper" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
       <!-- <div class="plateCards"> 
         <article class="upperImgWrapper">
           <img src="" alt="">
