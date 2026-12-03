@@ -12,20 +12,27 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
 
   for (let plant of plantsArr) {
     const plantCards = document.createElement("article");
-    plantCards.classList = "h-[23rem] flex flex-col overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-md transition duration-200 hover:border-green-600"
+    plantCards.classList = "h-fit flex flex-col overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-md transition duration-200 hover:border-green-600"
     plantCards.id = plant.id;
 
     const badge = document.createElement("span");
-    badge.textContent = "badge cretiria";
-    badge.classList = " w-fit rounded-full bg-green-900/40 px-3 py-1 text-xs font-semibold text-green-400"
+    badge.classList = "hidden absolute grid place-items-center top-2 left-2 w-26  h-6 rounded-full bg-zinc-800 px-3  text-xs font-semibold text-red-400"
+    if (plant.quantity <= 5) {
+      badge.textContent = `${plant.quantity} Plants Left`
+      badge.classList.remove("hidden")
+    }
+    if (plant.quantity == 1) {
+      badge.textContent = `${plant.quantity} Plant Left`
+      badge.classList.remove("hidden")
+    }
 
     const plantImg = document.createElement("img");
     plantImg.classList = "h-36 w-full object-cover";
     plantImg.src = plant.image;
 
     const upperCardsDiv = document.createElement("div");
-    upperCardsDiv.classList = "flex flex-col gap-2";
-    upperCardsDiv.append(badge, plantImg);
+    upperCardsDiv.classList = "relative flex flex-col gap-2 ";
+    upperCardsDiv.append(badge, plantImg)
 
     //lower DIV
     const plantName = document.createElement("h5");
@@ -45,15 +52,16 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
     //STATISTICS SPAN
     const plantStatus = document.createElement("span");
     plantStatus.classList = "mt-3 flex flex-col gap-2 text-sm text-zinc-300"
+    
 
-    const plantStock = document.createElement("small");
-    plantStock.textContent = `quantity:${plant.quantity}`
-
+    const plantStock = document.createElement("small")
+    plantStock.textContent = `quantity :ㅤ${plant.quantity}`
+  
     const plantPrice = document.createElement("small");
-    plantPrice.textContent = `price:${plant.price}`
+    plantPrice.textContent = `price :ㅤ${plant.price} DH`
 
     const plantExposition = document.createElement("small");
-    plantExposition.textContent = `exposition:${plant.exposition}`
+    plantExposition.textContent = `exposition :ㅤ${plant.exposition}`
 
     plantStatus.append(plantStock, plantPrice, plantExposition);
     //STATISTICS SPAN
@@ -63,15 +71,15 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
     LowerCardsDiv.append(plantName, plantScienName, plantCatrg, plantStatus)
 
     const actionSpn = document.createElement("span");
-    actionSpn.classList = "mt-auto flex items-center justify-between border-t border-zinc-700 p-3"
+    actionSpn.classList = "flex justify-start items-center h-fit border-t border-zinc-700 "
 
     const editeBtn = document.createElement("button");
-    editeBtn.textContent = "edite";
-    editeBtn.classList =  "rounded-md border border-zinc-600 px-4 py-2 text-sm text-zinc-200 transition hover:bg-zinc-700";
+    editeBtn.textContent = "edit";
+    editeBtn.classList =  " px-4 py-2 text-sm text-zinc-200 underline hover:bg-zinc-700";
 
     const deletBtn = document.createElement("button");
     deletBtn.textContent = "delete";
-    deletBtn.classList = "rounded-md border border-red-900 px-4 py-2 text-sm text-red-400 transition hover:bg-red-900/30"
+    deletBtn.classList = " px-4 py-2  text-sm text-red-400 underline hover:bg-red-900/30"
 
     deletBtn.addEventListener("click", (event) => {
       let plantId = event.target.closest("article").id;
@@ -91,3 +99,11 @@ function deletePlantsHandler(plantId) {
   const deletedArr = Papi.plantsDb.filter((plant) => plantId !== plant.id);
   displayPlants(deletedArr);
 }
+
+
+export const openModalBtn = document.getElementById('openModal')
+export const plantsModal = document.getElementById('plantsModal')
+
+openModalBtn.addEventListener('click',  () => {
+  plantsModal.style.display = "flex"
+})
