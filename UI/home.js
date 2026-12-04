@@ -4,7 +4,7 @@ import * as Wapi from "../API/weatherApi.js";
 async function homeInit() {
   await Papi.getData();
 }
-homeInit();
+homeInit()
 
 const plantCardsWrapper = document.getElementById("plantCardsWrapper");
 export function displayPlants(plantsArr = Papi.plantsDb) {
@@ -12,7 +12,7 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
 
   for (let plant of plantsArr) {
     const plantCards = document.createElement("article");
-    plantCards.classList = "h-fit flex flex-col overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-md transition duration-200 hover:border-green-600"
+    plantCards.classList = "h-fit max-h flex flex-col overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-md transition duration-200 hover:border-green-600"
     plantCards.id = plant.id;
 
     const badge = document.createElement("span");
@@ -99,7 +99,6 @@ function deletePlantsHandler(plantId) {
   const deletedArr = Papi.plantsDb.filter((plant) => plantId !== plant.id);
   displayPlants(deletedArr);
 }
-
 
 export const openModalBtn = document.getElementById('openModal')
 export const plantsModal = document.getElementById('plantsModal')
