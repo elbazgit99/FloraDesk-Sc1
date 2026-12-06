@@ -1,24 +1,29 @@
 import * as Papi from "../API/plantsApi.js";
 
 export async function homeInit() {
-  await Papi.getData();
-}
-homeInit()
+  await Papi.getData()
+}homeInit()
 
+export const openModalBtn = document.getElementById('openModal')
+export const plantsModal = document.getElementById('plantsModal')
 const plantCardsWrapper = document.getElementById("plantCardsWrapper");
 export function displayPlants(plantsArr = Papi.plantsDb) {
   plantCardsWrapper.replaceChildren();
 
   for (let plant of plantsArr) {
     const plantCards = document.createElement("article");
-    plantCards.classList = "h-fit max-h flex flex-col overflow-hidden rounded-xl border border-zinc-700 transition duration-200 hover:border-green-600 hover:bg-zinc-900"
+    plantCards.classList = `h-[25rem] flex flex-col overflow-hidden rounded-xl bg-transparent hover:scale-101
+    hover:bg-zinc-800 outline-8 outline-transparent hover:outline-zinc-800
+    transition-all duration-400 ease-out  `
     plantCards.id = plant.id;
 
     const badge = document.createElement("span");
-    badge.classList = "hidden absolute grid place-items-center top-2 left-2 w-26  h-6 rounded-full bg-zinc-800 px-3  text-xs font-semibold text-red-400"
+    badge.classList = `hidden absolute grid place-items-center top-2 left-2 w-26 
+    h-6 rounded-full bg-zinc-800 px-3  text-xs font-semibold text-red-400`
     if (plant.quantity <= 5) {
       badge.textContent = `${plant.quantity} Plants Left`
       badge.classList.remove("hidden")
+      
     }
     if (plant.quantity == 1) {
       badge.textContent = `${plant.quantity} Plant Left`
@@ -99,10 +104,41 @@ function deletePlantsHandler(plantId) {
   displayPlants(deletedArr);
 }
 
-export const openModalBtn = document.getElementById('openModal')
-export const plantsModal = document.getElementById('plantsModal')
 
-// openModalBtn.addEventListener('click', () => {
-//   plantsModal.style.display = "flex"
-// })
 
+export function KPIsStatistics(){
+  const itemsInStock = document.querySelector('.itemsInStock')
+  const itemsInStockHandler = Papi.plantsDb.length
+  itemsInStock.textContent = itemsInStockHandler
+  
+  const unitsInStock = document.querySelector('.unitsInStock')
+  const unitsInStockHandler = Papi.plantsDb.reduce((acc, plant) => {
+    const {quantity} = plant
+    return acc + quantity
+  }, Number())
+  unitsInStock.textContent = unitsInStockHandler
+
+  
+  const inventoryValue = document.querySelector('.inventoryValue')
+  const inventoryValueHandler = Papi.plantsDb.reduce((acc, plant) => {
+    const {price} = plant
+    const { quantity } = plant
+    const total = price * quantity
+    return total + acc
+  },0)
+  inventoryValue.textContent = `${inventoryValueHandler} DH`
+ //Rule to remember: map() transforms; reduce() accumulates.
+
+const inStockReview = document.getElementById('inStockReview')
+const inStockReviewHandler = Papi.plantsDb.filter(plant => plant.quantity <= 5)
+console.log(inStockReviewHandler);
+
+inStockReview.textContent = inStockReviewHandler.length
+
+}
+
+
+openModalBtn.addEventListener('click', () => {
+plantsModal.style.display = "flex"
+
+})
