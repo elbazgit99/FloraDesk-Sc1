@@ -1,7 +1,6 @@
 import * as Papi from "../API/plantsApi.js";
-import * as Wapi from "../API/weatherApi.js";
 
-async function homeInit() {
+export async function homeInit() {
   await Papi.getData();
 }
 homeInit()
@@ -12,7 +11,7 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
 
   for (let plant of plantsArr) {
     const plantCards = document.createElement("article");
-    plantCards.classList = "h-fit max-h flex flex-col overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900 shadow-md transition duration-200 hover:border-green-600"
+    plantCards.classList = "h-fit max-h flex flex-col overflow-hidden rounded-xl border border-zinc-700 transition duration-200 hover:border-green-600 hover:bg-zinc-900"
     plantCards.id = plant.id;
 
     const badge = document.createElement("span");
@@ -71,15 +70,15 @@ export function displayPlants(plantsArr = Papi.plantsDb) {
     LowerCardsDiv.append(plantName, plantScienName, plantCatrg, plantStatus)
 
     const actionSpn = document.createElement("span");
-    actionSpn.classList = "flex justify-start items-center h-fit border-t border-zinc-700 "
+    actionSpn.classList = "flex gap-2 px-3 justify-start items-center h-fit border-t border-zinc-700 "
 
     const editeBtn = document.createElement("button");
-    editeBtn.textContent = "edit";
-    editeBtn.classList =  " px-4 py-2 text-sm text-zinc-200 underline hover:bg-zinc-700";
+    editeBtn.textContent = "Edit";
+    editeBtn.classList =  " py-2 text-sm text-zinc-200 underline hover:bg-zinc-700";
 
     const deletBtn = document.createElement("button");
-    deletBtn.textContent = "delete";
-    deletBtn.classList = " px-4 py-2  text-sm text-red-400 underline hover:bg-red-900/30"
+    deletBtn.textContent = "Delete";
+    deletBtn.classList = "py-2  text-sm text-red-400 underline hover:bg-red-900/30"
 
     deletBtn.addEventListener("click", (event) => {
       let plantId = event.target.closest("article").id;
@@ -103,6 +102,7 @@ function deletePlantsHandler(plantId) {
 export const openModalBtn = document.getElementById('openModal')
 export const plantsModal = document.getElementById('plantsModal')
 
-openModalBtn.addEventListener('click',  () => {
-  plantsModal.style.display = "flex"
-})
+// openModalBtn.addEventListener('click', () => {
+//   plantsModal.style.display = "flex"
+// })
+

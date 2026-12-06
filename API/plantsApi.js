@@ -3,6 +3,8 @@ import * as ui from '../UI/home.js'
 
 export let plantsDb = []
 
+// • Context: In the add form, if the user enters a name that already exists in the list of cards, display an error message
+
 const url = 'http://localhost:5173/server/data.json'
 
 export async function getData(){
@@ -24,8 +26,7 @@ export async function getData(){
     }else if(error.request){
       console.log("no response");
     }else{
-      console.log(error.message);
-      
+      console.log(error.message); 
     }
     
   }
@@ -42,10 +43,15 @@ export function KPIsStatistics(){
   }, Number())
   const unitsInStock = document.querySelector('.unitsInStock')
   unitsInStock.textContent = quantities
-  // console.log("quantities",quantities);
+
+
   const prices = plantsDb.reduce((acc, plant) => {
     const {price} = plant
-    return price + acc
+    const { quantity } = plant
+    const total = price * quantity
+    console.log(total);
+    
+    return total + acc
   },0)
   const inventoryValue = document.querySelector('.inventoryValue')
   inventoryValue.textContent = `${prices} DH`
@@ -53,9 +59,12 @@ export function KPIsStatistics(){
  //Rule to remember: map() transforms; reduce() accumulates.
 //in stock review
   let units = plantsDb.filter(plant => plant.quantity == 0)
-  console.log(units);
  
  
 // const  quantities = plantsDb.map(({quantity}) => quantity) then i need reduce to calcualte the total
   
 }
+
+
+
+

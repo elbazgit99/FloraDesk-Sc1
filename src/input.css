@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+
+
 
 @font-face {
   font-family:StyreneB-Regular-Trial;
@@ -152,10 +157,36 @@ input[type="checkbox"]:checked {
     padding: 1% 10%;
 }
 
-@media (max-width: 400px) {
-    .details-row {
-        flex-direction: column;
-        gap: 5px;
-    }
+
+
+
+
+/* YOU CAN ADD THOSE FEATURES THAT TAILWIND SUPPORT */
+
+
+.primary-button {
+    @apply bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700;
 }
 
+@utility custom-checkbox {
+    appearance : none;
+    background-color: red;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    &::before {
+        content: "★";
+        margin-right: 8px;
+    }
+    &:checked::before {
+        content: "✓";
+        color: white;
+    }
+        &:hover {
+        background-color: darkred;
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}

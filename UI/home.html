@@ -15,13 +15,13 @@
     MAKE THIS MORE SIMULARE AND ADDYOUR OWN SPEACHEL TOUCH</h2>
   <!-- IN MOBILE HIDE THIS AND DISPLAY IT EXEPT INPUT SEARCH AND ADD BTN -->
    <!-- this nav should have a limit hight -->
-  <nav id="actionSection" class="fixed flex-col z-10 pb-3 bg-[#09090be9] backdrop-blur-md  w-full">
+  <nav id="actionSection" class="fixed flex-col z-10 pb-3 bg-[#09090bde] backdrop-blur-md  w-full">
     <div class="flex items-center justify-between px-6">
       <h1><span class="text-green-500">Flora</span>Desk</h1>
       <fieldset class="flex items-center justify-start gap-x-5">
   
         <label aria-label="search input">
-          <input id="searchInput" type="search" placeholder="filter plates by name"
+          <input id="searchInput" type="search" placeholder="Filter plates by name"
             class=" w-96 max-w-96 rounded-full border  border-zinc-700 p-2 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none">
         </label>
   
@@ -29,14 +29,14 @@
   
           <label aria-label="category filter">
             <select name="CategoryFilter" id="CategoryFilter"
-              class=" rounded-full  bg-zinc-800 p-2 text-center text-sm text-zinc-300 focus:border-green-700 focus:outline-none">
+              class=" rounded-full  p-2  text-sm text-zinc-300 focus:border-green-700 focus:outline-none hover:bg-zinc-800">
               <option value="">Filter categories</option>
             </select>
           </label>
   
           <label aria-label="price filter">
             <select name="MembersFilter" id="membersFilter"
-              class=" rounded-full  bg-zinc-800 p-2 text-center text-sm text-zinc-300 focus:border-green-700 focus:outline-none">
+              class=" rounded-full   p-2 text-center text-sm text-zinc-300 focus:border-green-700 focus:outline-none hover:bg-zinc-800">
               <option value="" class="font-bold">Sort prices</option>
             </select>
           </label>
@@ -63,7 +63,7 @@
       </div>
     </div>
 
-    <section id="dashboard" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 px-5 w-fit "> 
+    <section id="dashboard" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 px-5 w-fit "> 
 
       <div class="rounded-xl h-fit  bg-zinc-900 py-1 px-3  hover:border-green-700">
         <p class=" text-sm font-medium text-zinc-400">items in stock</p>
@@ -84,7 +84,9 @@
         <p class="text-sm font-medium text-zinc-400">in-stock review less than 5</p>
         <span class="mt-2 text-xl font-bold text-green-400">0</span>
       </div>
+      <a href="/UI/weather.html" class="text-zinc-600">See weather link</a>
     </section>
+
   </nav>
 
 
@@ -159,7 +161,7 @@
 
 
 
-    <small>12 plates displayed out of 120</small>
+    <p class="font-extralight text-xs p-2">12 plates displayed out of 120</p>
     <section id="plantCardsWrapper" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
       <!-- <div class="plateCards"> 
         <article class="upperImgWrapper">
