@@ -20,6 +20,9 @@ export async function getGeoCodingData(cityName){
     const {data} = await axios.get(GEO_URL,GEO_OPTIONS)
 
     const {latitude, longitude} = data.results[0]  
+    if (!data.results || data.results.length === 0) {
+      return null 
+    }
     return {latitude, longitude}
     
   } catch (error) {

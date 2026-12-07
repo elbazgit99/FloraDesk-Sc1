@@ -63,17 +63,27 @@ export function displayCities(citiesArr = city.citiesDb, langue = 'en'){
 // getGeoCodingData() sends the city name to Open-Meteo.
 // coordinates receives the returned latitude and longitude.
 
-citiesSelection.addEventListener('change',selectCitesHandler)
- async function selectCitesHandler(event){
-  const  selectedCity = event.target.value
-  //comes with params getGeoCodingData(cityName)
-  const geoCordinates = await getGeoCodingData(selectedCity)
-  // With await, JavaScript waits until the Promise settles before continuing.
-  const weatherData =  await getWeatherData(geoCordinates.latitude,geoCordinates.longitude)
-  console.log(weatherData); //undefined
-  
-  return geoCordinates
-}
+  citiesSelection.addEventListener('change',selectCitesHandler)
+  // const result = await selectCitesHandler(event);
+  async function selectCitesHandler(event){
+    const  selectedCity = event.target.value
+    //comes with params getGeoCodingData(cityName)
+    const geoCordinates = await getGeoCodingData(selectedCity)
+    if (!geoCordinates) {
+      return null // add a ui to display if the results is not found
+    }
+    // With await, JavaScript waits until the Promise settles before continuing.
+    const weatherData =  await getWeatherData(geoCordinates.latitude,geoCordinates.longitude)
+    const temperature = weatherData.current.temperature_2m
+    const windSpeed = weatherData.current.wind_speed_10m
+    const precipitation = weatherData.daily.precipitation_probability_max
+    return geoCordinates
+  }
+// JavaScript calls getGeoCodingData() and waits for the coordinates.
+// It creates the geoCordinates constant.
+// It calls getWeatherData() and waits for the weather response.
+// It creates the weatherData constant and assigns the returned object to it.
+// return weatherData sends that object's value back to the caller.
 
 
 
@@ -86,7 +96,6 @@ searchCitiesInput.addEventListener('input', (event) => {
     return  city.names.en.toLowerCase().includes(citiessearchValue) ||
             city.names.fr.toLowerCase().includes(citiessearchValue) ||
             city.names.ar?.includes(event.target.value) //optional chainin
-
 
   })
   displayCities(filteredCities)
