@@ -1,5 +1,4 @@
 import axios from "axios";
-import * as ui from '../UI/home.js'
 
 export let plantsDb = []
 
@@ -13,9 +12,6 @@ export async function getData(){
     
     plantsDb = data.plants
     console.log(plantsDb);
-    
-    ui.displayPlants()
-    ui.KPIsStatistics()
     return plantsDb
 
 

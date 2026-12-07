@@ -1,17 +1,6 @@
 import * as home from './UI/home.js'
 import * as weather from './UI/weather.js'
 
-const homePage = document.getElementById('homePage')
-const weatherPage = document.getElementById('weatherPage')
-
-const weatherBtn = document.getElementById('weatherBtn')
-const backHomeBtn = document.getElementById('backHomeBtn');
-const filterBtnsSpn = document.getElementById('filterSpn')
-
-const searchPlantsInput = document.getElementById('searchPlantsInput')
-const searchCitiesInput = document.getElementById('searchCitiesInput')
-const addCsvSpn = document.getElementById('addCsvSpn')
-const KPIsSpn = document.getElementById('KPIs')
 
 // try to use cloneNode() and content prop
 // - content accesses the template's stored HTML.
@@ -24,33 +13,33 @@ const KPIsSpn = document.getElementById('KPIs')
 }App()
 
 
-weatherBtn.addEventListener('click', async () => {
-  homePage.classList.add('hidden')
-  weatherPage.classList.remove('hidden')
+home.weatherBtn.addEventListener('click', async () => {
+  home.homePage.classList.add('hidden')
+  weather.weatherPage.classList.remove('hidden')
   //after hide and display curresponding page new wait for the weather init to fullfiled
   await weather.weatherInit()
   // fullfield the hidd each btn not really needed in demand
-  backHomeBtn.classList.remove('hidden')
-  weatherBtn.classList.add('hidden')
-  filterBtnsSpn.classList.add('hidden')
+  weather.backHomeBtn.classList.remove('hidden')
+  home.weatherBtn.classList.add('hidden')
+  home.filterBtnsSpn.classList.add('hidden')
 
 
-  searchPlantsInput.classList.add('hidden')
-  searchCitiesInput.classList.remove('hidden', 'w-full')
-  addCsvSpn.classList.add('hidden')
-  KPIsSpn.classList.add('hidden')
+  home.searchPlantsInput.classList.add('hidden')
+  weather.searchCitiesInput.classList.remove('hidden', 'w-full')
+  home.addCsvSpn.classList.add('hidden')
+  home.KPIsSpn.classList.add('hidden')
 })
 
-backHomeBtn.addEventListener('click', () => {
-  weatherPage.classList.add('hidden')
-  homePage.classList.remove('hidden')
+weather.backHomeBtn.addEventListener('click', () => {
+  weather.weatherPage.classList.add('hidden')
+  home.homePage.classList.remove('hidden')
 
-  weatherBtn.classList.remove('hidden')
-  backHomeBtn.classList.add('hidden')
-  filterBtnsSpn.classList.remove('hidden')
+  home.weatherBtn.classList.remove('hidden')
+  weather.backHomeBtn.classList.add('hidden')
+  home.filterBtnsSpn.classList.remove('hidden')
 
-  searchCitiesInput.classList.add('hidden')
-  addCsvSpn.classList.remove('hidden')
-  KPIsSpn.classList.remove('hidden')
+  weather.searchCitiesInput.classList.add('hidden')
+  home.addCsvSpn.classList.remove('hidden')
+  home.KPIsSpn.classList.remove('hidden')
 })
 

@@ -2,10 +2,20 @@
 
   export async function homeInit() {
     await Papi.getData()
+    displayPlants()
+    KPIsStatistics()
   }
 
   export const openModalBtn = document.getElementById('openModal')
   export const plantsModal = document.getElementById('plantsModal')
+
+  export const homePage = document.getElementById('homePage')
+  export const weatherBtn = document.getElementById('weatherBtn')
+  export const filterBtnsSpn = document.getElementById('filterSpn')
+  export const searchPlantsInput = document.getElementById('searchPlantsInput')
+  export const addCsvSpn = document.getElementById('addCsvSpn')
+  export const KPIsSpn = document.getElementById('KPIs')
+
   const plantCardsWrapper = document.getElementById("plantCardsWrapper");
   export function displayPlants(plantsArr = Papi.plantsDb) {
     plantCardsWrapper.replaceChildren();
