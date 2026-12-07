@@ -26,24 +26,35 @@
             class=" w-96 max-w-96 rounded-full border  border-zinc-700 p-2 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none">
         </label>
 
-        <label aria-label="search cities input">
-          <input id="searchCitiesInput" type="search" placeholder="Search for cities.."
-            class="hidden w-96 max-w-96 rounded-full border  border-zinc-700 p-2 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none">
-        </label>
+        <div id="weatherSearchContainer" class="hidden  flex-row">
+          <label aria-label="search cities input">
+            <input id="searchCitiesInput" type="search" placeholder="Search for cities.."
+              class=" w-96 max-w-96 rounded-full border  border-zinc-700 p-2 text-sm text-zinc-300 
+              mr-8 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none">
+          </label>
+          
+          <label class="detail-label">
+            <select name="cities" id="citiesSelection" class="rounded-full max-w-32 p-2 text-sm text-zinc-300 focus:border-green-700 focus:outline-none
+                    hover:bg-zinc-800">
+                    <!-- <option value="" selected disabled>Select city...</option> -->
+            </select>
+          </label>
+
+        </div>
 
         <span id="filterSpn" class="flex items-center gap-x-4">
 
           <label aria-label="category filter">
             <select name="CategoryFilter" id="CategoryFilter"
               class=" rounded-full  p-2  text-sm text-zinc-300 focus:border-green-700 focus:outline-none hover:bg-zinc-800">
-              <option value="">Filter categories</option>
+              <option value="" selected disabled>Filter categories</option>
             </select>
           </label>
 
           <label aria-label="price filter">
             <select name="price" id="SortPrices"
               class=" rounded-full   p-2 text-center text-sm text-zinc-300 focus:border-green-700 focus:outline-none hover:bg-zinc-800">
-              <option value="" class="font-bold">Sort prices</option>
+              <option value="" selected disabled >Sort prices</option>
             </select>
           </label>
 
@@ -191,9 +202,9 @@
     <div id="topWeather" class="h-25">
 
     </div>
-    <section id="citiesWrapper">
 
-    </section>
+
+
   </main>
 
 

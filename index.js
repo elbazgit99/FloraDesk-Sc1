@@ -31,7 +31,8 @@ async function weatherPageHandler() {
     home.filterBtnsSpn.classList.add('hidden')
   
     home.searchPlantsInput.classList.add('hidden')
-    weather.searchCitiesInput.classList.remove('hidden', 'w-full')
+    weather.weatherSearchContainer.classList.remove('hidden')
+    weather.weatherSearchContainer.classList.add('flex')
     
     home.addCsvSpn.classList.add('hidden')
     home.KPIsSpn.classList.add('hidden')
@@ -50,7 +51,7 @@ function homePageHandler() {
     home.filterBtnsSpn.classList.remove('hidden')
   
     home.searchPlantsInput.classList.remove('hidden')
-    weather.searchCitiesInput.classList.add('hidden')
+    weather.weatherSearchContainer.classList.add('hidden')
   
     home.addCsvSpn.classList.remove('hidden')
     home.KPIsSpn.classList.remove('hidden')
