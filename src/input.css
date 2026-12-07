@@ -153,8 +153,8 @@ input[type="checkbox"]:checked {
   border-color: #6366f1;
 }
 
-.homeMain{
-    padding: 1% 10%;
+#homePage{
+    padding: 1% 8%;
 }
 
 

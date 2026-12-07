@@ -5,11 +5,11 @@ export let plantsDb = []
 
 // • Context: In the add form, if the user enters a name that already exists in the list of cards, display an error message
 
-const url = '/server/data.json'
+const URL = '/server/plants.json'
 
 export async function getData(){
   try {
-    const {data} = await  axios.get(url)
+    const {data} = await  axios.get(URL)
     
     plantsDb = data.plants
     console.log(plantsDb);
