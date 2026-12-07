@@ -3,16 +3,19 @@ import * as ui from '../UI/home.js'
 
 export let plantsDb = []
 
-const url = 'http://localhost:5173/server/data.json'
+// • Context: In the add form, if the user enters a name that already exists in the list of cards, display an error message
+
+const URL = '/server/plants.json'
 
 export async function getData(){
   try {
-    const {data} = await  axios.get(url)
+    const {data} = await  axios.get(URL)
     
     plantsDb = data.plants
     console.log(plantsDb);
     
     ui.displayPlants()
+    ui.KPIsStatistics()
     return plantsDb
 
 
@@ -23,11 +26,14 @@ export async function getData(){
     }else if(error.request){
       console.log("no response");
     }else{
-      console.log(error.message);
-      
+      console.log(error.message); 
     }
     
   }
 }
 
-//
+
+
+
+
+

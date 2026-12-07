@@ -4,28 +4,205 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="src/output.css">
-  <script type="module" src="main.js"></script>
-  <title>FloraDesk</title>
+  <link rel="stylesheet" href="/src/output.css">
+  <script type="module" src="/index.js"></script>
+  <title>FloraDesk home</title>
 </head>
-<!-- npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch -->
+<!--dont forget local compare for searching and reset filters -->
 
-<body class="bg-[#09090B] col text-white p-12">
-  <nav class="grid grid-cols-2 bg-green-500 items-center">
-    <article class="justify-self-start text-4xl">Flora <span class="text-green-700">Desk</span></article>
-    <ul class="grid grid-cols-2 justify-self-end">
-      <li><a href="/UI/home.html">home</a></li>
-      <li><a href="/UI/weather.html">Weather</a></li>
-    </ul>
+<body class=" bg-[#09090B] text-white">
+  <h2 hidden>ONCE I DONE WITH THE MAIN FUNCTIONS INCLUDING SERVE API STORAGE SERVER NOTE : MAKE INSPIRE FROM YOUTUBE TO
+    MAKE THIS MORE SIMULARE AND ADDYOUR OWN SPEACHEL TOUCH</h2>
+  <!-- IN MOBILE HIDE THIS AND DISPLAY IT EXEPT INPUT SEARCH AND ADD BTN -->
+  <!-- this nav should have a limit hight -->
+  <nav id="actionSection" class="fixed flex-col z-10 pb-3 bg-[#09090bde] backdrop-blur-md  w-full">
+    <div class="flex items-center justify-between px-6">
+      <h1><span class="text-green-500">Flora</span>Desk</h1>
+      <fieldset class="flex items-center justify-start gap-x-5">
+
+        <label aria-label="search input">
+          <input id="searchPlantsInput" type="search" placeholder="Filter plants by name"
+            class=" w-96 max-w-96 rounded-full border  border-zinc-700 p-2 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none">
+        </label>
+
+        <label aria-label="search cities input">
+          <input id="searchCitiesInput" type="search" placeholder="Search for cities.."
+            class="hidden w-96 max-w-96 rounded-full border  border-zinc-700 p-2 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none">
+        </label>
+
+        <span id="filterSpn" class="flex items-center gap-x-4">
+
+          <label aria-label="category filter">
+            <select name="CategoryFilter" id="CategoryFilter"
+              class=" rounded-full  p-2  text-sm text-zinc-300 focus:border-green-700 focus:outline-none hover:bg-zinc-800">
+              <option value="">Filter categories</option>
+            </select>
+          </label>
+
+          <label aria-label="price filter">
+            <select name="price" id="SortPrices"
+              class=" rounded-full   p-2 text-center text-sm text-zinc-300 focus:border-green-700 focus:outline-none hover:bg-zinc-800">
+              <option value="" class="font-bold">Sort prices</option>
+            </select>
+          </label>
+
+          <button id="clearBtn" type="button"
+            class=" rounded-full bg-zinc-800 max-h-9 flex items-center justify-center gap-1 w-fit  p-2 text-center text-sm text-zinc-300 whitespace-nowrap">
+            <img id="ClearFilters" src="/assets/filter.svg" class="h-10 rounded-full  p-2 transition hover:border-green-700"
+              alt="filter icon">Clear filters
+          </button>
+
+        </span>
+
+
+        <button id="weatherBtn" class="rounded-full bg-zinc-800">
+          <img id="weatherIcon" src="/assets/weather.svg"
+            class="h-10 rounded-full  p-2 transition hover:border-green-700" alt="filter icon">
+        </button>
+
+        <button id="backHomeBtn"
+          class="hidden rounded-full  bg-zinc-800 p-2 text-sm font-medium text-zinc-300 transition hover:border-green-700">
+          ⬅︎ Back home
+        </button>
+
+
+      </fieldset>
+      <div class="flex items-center justify-between">
+        <!-- when click on weather btn this spn displayed hidden -->
+        <span id="addCsvSpn" class="flex items-center gap-3">
+          <button id="csvBtn"
+            class=" rounded-full  bg-zinc-800 p-2 text-sm font-medium text-zinc-300 transition hover:border-green-700">
+            Export in CSV
+          </button>
+
+          <button id="openModal" type="button"
+            class=" rounded-full bg-green-500 max-h-9 flex items-center justify-center gap-1 w-fit  p-2 text-sm font-semibold text-zinc-950 whitespace-nowrap hover:bg-green-400">
+            <img src="/assets/plus.svg" alt="add plant icon"> Add Plant
+          </button>
+        </span>
+      </div>
+    </div>
+
+    <section id="KPIs" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 px-5 w-fit ">
+
+      <div class="rounded-xl h-fit  bg-zinc-900 py-1 px-3  hover:border-green-700">
+        <p class=" text-sm font-medium text-zinc-400">items in stock</p>
+        <span class="itemsInStock mt-2 text-xl font-bold text-green-400">0</span> <!-- count in js dynamicly -->
+      </div>
+
+      <div class="rounded-xl h-fit  bg-zinc-900 py-1 px-3  hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">units in stock</p>
+        <span class="unitsInStock mt-2 text-xl font-bold text-green-400">0</span><!-- count in js dynamicly -->
+      </div>
+
+      <div class="rounded-xl h-fit  bg-zinc-900 py-1 px-3  hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">inventory value</p>
+        <span class="inventoryValue mt-2 text-xl font-bold text-green-400">0</span>
+      </div>
+
+      <div class="rounded-xl h-fit  bg-zinc-900 py-1 px-3  hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">in-stock review : less than 5</p>
+        <span id="inStockReview" class="mt-2 text-xl font-bold text-green-400">0</span>
+      </div>
+
+    </section>
+
   </nav>
 
-  <main>
-   
+  <!-- IN MOBILE SCREEN MAKE PLANS CARDS CSROLABLE HIROZENLY -->
+  <!-- in modal disable other inputs but the 
+   user have the ability to edite CATEGORY PRICE QUANTITY -->
+
+  <main id="homePage" class="">
+    <div class="h-35">
+  
+    </div>
+    <section id="plantCardsWrapper" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+  
+      <!-- PLANTS DISPLAYED IN JS -->
+    </section>
+  
+    <section id="plantsModal" class="modalWrapper z-10 mx-auto w-full  max-w-[350] space-y-6">
+      <form id="creatCardForm" class="modalForm">
+        <span>
+          <h2 id="modalTitle" class="modal-title">Add Plante</h2>
+          <small class="msg  text-red-700"></small>
+  
+        </span>
+        <input type="hidden" id="hiddenId">
+  
+        <label class="modal-label">Commen Name
+          <input id="nameInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
+        </label>
+  
+        <label class="modal-label">Scientific Name
+          <input id="ScNameInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
+        </label>
+  
+        <label class="modal-label">Description
+          <textarea id="descriptionInpt" class="modal-textarea" placeholder="Add a description..."></textarea>
+        </label>
+  
+        <fieldset id="ticketDetails" class="ticket-details">
+          <legend id="detailsLegend" class="details-legend">
+            Ticket Details
+          </legend>
+  
+          <div id="detailsRow" class="details-row">
+  
+            <div id="statusItem" class="detail-item">
+              <label class="detail-label">Status
+                <select id="statusSelection" class="detail-select" required>
+                  <option value="" selected disabled>Status ...</option>
+                  <option value="todo">To Do</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+            </div>
+  
+            <div id="priorityItem" class="detail-item">
+              <label class="detail-label">Priority
+                <select id="prioritySelection" class="detail-select" required>
+                  <option value="" selected disabled>Priority ...</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+  
+              </label>
+            </div>
+  
+          </div>
+        </fieldset>
+  
+        <span id="modalBtnsSpn" class="modal-btns">
+          <button id="addBtn" type="submit" class="modal-btn">Add</button>
+          <button id="HiddBtn" type="button" class="modal-btn">hidd</button>
+        </span>
+  
+      </form>
+    </section>
+
+  </main>
+  
+  <main id="weatherPage" class="hidden">
+    <section id="citiesWrapper">
+      
+    </section>
   </main>
 
-  <footer>
+  
 
-  </footer>
+
+
+
+  <!-- <template id="weatherTemplate">
+
+  </template> -->
+
+
+  <a href="/index.html">return......</a>
 </body>
 
 </html>
