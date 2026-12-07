@@ -240,6 +240,9 @@
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
+  .h-25 {
+    height: calc(var(--spacing) * 25);
+  }
   .h-35 {
     height: calc(var(--spacing) * 35);
   }

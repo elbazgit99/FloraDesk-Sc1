@@ -7,21 +7,23 @@ export async function weatherInit() {
   
 }
 
-
-
 export const weatherPage = document.getElementById('weatherPage')
 export const backHomeBtn = document.getElementById('backHomeBtn');
 export const searchCitiesInput = document.getElementById('searchCitiesInput')
+
 function SetLetters(name) { return /^\p{L}+(?: \p{L}+)*$/u.test(name);}
 
 const citiesWrapper = document.getElementById('citiesWrapper')
 
-export function displayCities(citiesArr = Wapi.citiesDb){
+export function displayCities(citiesArr = Wapi.citiesDb, langue = 'en'){
   citiesWrapper.replaceChildren()
 
   citiesArr.forEach(city => {
     const cityName = document.createElement('p')
-    cityName.textContent = city.names.en
+
+    if (city.names == langue) {
+      cityName.textContent = city.names[langue] //BRACKET NOTATION
+    }
 
     citiesWrapper.append(cityName)
   })
@@ -55,12 +57,13 @@ export function titleValidator() {
 
 searchCitiesInput.addEventListener('input', (event) => {
   const citiessearchValue = event.target.value.toLowerCase();
+
   const filteredCities = Wapi.citiesDb.filter(city => {
-    city.names.en.toLowerCase().includes(citiessearchValue) ||
-    city.names.fr.toLowerCase().includes(citiessearchValue) ||
-    city.names.ar?.includes(event.target.value)
-
-
+    return  city.names.en.toLowerCase().includes(citiessearchValue) ||
+            city.names.fr.toLowerCase().includes(citiessearchValue) ||
+            city.names.ar?.includes(event.target.value) //optional chainin
   })
+
   displayCities(filteredCities)
+
 });

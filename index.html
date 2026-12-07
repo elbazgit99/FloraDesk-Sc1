@@ -49,8 +49,8 @@
 
           <button id="clearBtn" type="button"
             class=" rounded-full bg-zinc-800 max-h-9 flex items-center justify-center gap-1 w-fit  p-2 text-center text-sm text-zinc-300 whitespace-nowrap">
-            <img id="ClearFilters" src="/assets/filter.svg" class="h-10 rounded-full  p-2 transition hover:border-green-700"
-              alt="filter icon">Clear filters
+            <img id="ClearFilters" src="/assets/filter.svg"
+              class="h-10 rounded-full  p-2 transition hover:border-green-700" alt="filter icon">Clear filters
           </button>
 
         </span>
@@ -116,41 +116,41 @@
 
   <main id="homePage" class="">
     <div id="top" class="h-35">
-  
+
     </div>
     <section id="plantCardsWrapper" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
-  
+
       <!-- PLANTS DISPLAYED IN JS -->
     </section>
-  
+
     <section id="plantsModal" class="modalWrapper z-10 mx-auto w-full  max-w-[350] space-y-6">
       <form id="creatCardForm" class="modalForm">
         <span>
           <h2 id="modalTitle" class="modal-title">Add Plante</h2>
           <small class="msg  text-red-700"></small>
-  
+
         </span>
         <input type="hidden" id="hiddenId">
-  
+
         <label class="modal-label">Commen Name
           <input id="nameInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
         </label>
-  
+
         <label class="modal-label">Scientific Name
           <input id="ScNameInpt" type="text" class="modal-input" placeholder="Enter ticket title...">
         </label>
-  
+
         <label class="modal-label">Description
           <textarea id="descriptionInpt" class="modal-textarea" placeholder="Add a description..."></textarea>
         </label>
-  
+
         <fieldset id="ticketDetails" class="ticket-details">
           <legend id="detailsLegend" class="details-legend">
             Ticket Details
           </legend>
-  
+
           <div id="detailsRow" class="details-row">
-  
+
             <div id="statusItem" class="detail-item">
               <label class="detail-label">Status
                 <select id="statusSelection" class="detail-select" required>
@@ -161,7 +161,7 @@
                 </select>
               </label>
             </div>
-  
+
             <div id="priorityItem" class="detail-item">
               <label class="detail-label">Priority
                 <select id="prioritySelection" class="detail-select" required>
@@ -170,30 +170,33 @@
                   <option value="medium">Medium</option>
                   <option value="low">Low</option>
                 </select>
-  
+
               </label>
             </div>
-  
+
           </div>
         </fieldset>
-  
+
         <span id="modalBtnsSpn" class="modal-btns">
           <button id="addBtn" type="submit" class="modal-btn">Add</button>
           <button id="HiddBtn" type="button" class="modal-btn">hidd</button>
         </span>
-  
+
       </form>
     </section>
 
   </main>
-  
+
   <main id="weatherPage" class="hidden">
+    <div id="topWeather" class="h-25">
+
+    </div>
     <section id="citiesWrapper">
-      
+
     </section>
   </main>
 
-  
+
 
 
 
