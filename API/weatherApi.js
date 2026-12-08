@@ -17,9 +17,7 @@ export async function getWeatherData(latitude,longitude){
     params :{
       latitude : latitude,
       longitude : longitude,
-      current: "temperature_2m,relative_humidity_2m,wind_speed_10m",
-      daily: "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-      forecast_days : 3,
+      current: "temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation",
       timezone : 'auto',
     }
   }

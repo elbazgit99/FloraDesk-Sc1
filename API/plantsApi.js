@@ -30,6 +30,10 @@ export async function getData(){
   }
 }
 
+export function deletePlant(plantId) {
+  plantsDb = plantsDb.filter(plant => plant.id !== plantId);
+}
+
 
 
 

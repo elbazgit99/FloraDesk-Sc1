@@ -1,6 +1,8 @@
 import * as home from './UI/home.js'
 import * as weather from './UI/weather.js'
 import { setSessionStorage, getSessionStorage } from './storage/session.js'
+import { plantFormHandler } from './UI/home.js';
+
 
  async function App(){
   await home.homeInit()
@@ -57,3 +59,8 @@ function homePageHandler() {
     home.KPIsSpn.classList.remove('hidden')
 
 }
+
+
+
+const plantForm = document.getElementById('plantForm')
+plantForm.addEventListener('submit', plantFormHandler)
