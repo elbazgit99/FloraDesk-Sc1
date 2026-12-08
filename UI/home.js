@@ -23,8 +23,7 @@
     for (let plant of plantsArr) {
       const plantCards = document.createElement("article");
       plantCards.classList = `h-[25rem] flex flex-col overflow-hidden rounded-xl bg-transparent hover:bg-zinc-800
-      shadow-[0_0_0_0_#27272a] hover:shadow-[0_0_0_8px_#27272a]
-      transition-[box-shadow,background-color] duration-300`
+      shadow-[0_0_0_0_#27272a] hover:shadow-[0_0_0_8px_#27272a] duration-300`
       plantCards.id = plant.id;
 
       const badge = document.createElement("span");
