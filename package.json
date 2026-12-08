@@ -4,9 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "css": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
-    "dev": "vite"
-  },
+  "css": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
+  "css:build": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css",
+  "dev": "vite",
+  "build": "npm run css:build && vite build"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/elbazgit99/FloraDesk-Sc1.git"

@@ -36,7 +36,7 @@ export let citiesDb = []
 
 // Geocoding API: Convert a city name into latitude and longitude.
 // Forecast API: Use those coordinates to retrieve weather information.
-const CITIES_URL = '/server/cities.json';
+const CITIES_URL = './server/cities.json';
 
 
 

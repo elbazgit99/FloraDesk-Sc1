@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="/FloraDesk-Sc1/assets/logo-g0yXgUxI.svg" type="image/x-icon">
+  <title>FloraDesk</title>
+  <script type="module" crossorigin src="/FloraDesk-Sc1/assets/index-F24A82tG.js"></script>
+  <link rel="stylesheet" crossorigin href="/FloraDesk-Sc1/assets/index-CprLSIPu.css">
+</head>
+
+<body class="bg-[#09090B] text-white">
+
+  <h2 hidden>
+    ONCE I DONE WITH THE MAIN FUNCTIONS INCLUDING SERVE API STORAGE SERVER NOTE:
+    MAKE INSPIRE FROM YOUTUBE TO MAKE THIS MORE SIMILAR AND ADD YOUR OWN SPECIAL TOUCH
+  </h2>
+
+  <!-- NAVIGATION: fixed position, with wrapping to prevent overflow on smaller screens -->
+  <nav id="actionSection"
+    class="fixed z-10 w-full bg-[#09090bde] pb-3 backdrop-blur-md">
+
+    <!-- Navigation content: wraps elements when horizontal space is limited -->
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+
+      <h1>
+        <span class="text-green-500">Flora</span>Desk
+      </h1>
+
+      <!-- Search, filters and navigation buttons -->
+      <fieldset class="flex flex-wrap items-center justify-start gap-3 sm:gap-x-5">
+
+        <!-- Plant search -->
+        <label aria-label="search input">
+          <input id="searchPlantsInput" type="search"
+            placeholder="Filter plants by name"
+            class="w-full rounded-full border border-zinc-700 p-2 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none sm:w-96">
+        </label>
+
+        <!-- Weather city search: hidden until the weather page is opened -->
+        <div id="weatherSearchContainer"
+          class="hidden flex-row flex-wrap items-center gap-2">
+
+          <label aria-label="search cities input">
+            <input id="searchCitiesInput" type="search"
+              placeholder="Search for cities.."
+              class="mr-2 w-full rounded-full border border-zinc-700 p-2 text-sm text-zinc-300 placeholder:text-zinc-500 focus:border-green-700 focus:outline-none sm:mr-4 sm:w-96">
+          </label>
+
+          <label class="detail-label">
+            <select name="cities" id="citiesSelection"
+              class="max-w-32 rounded-full p-2 text-sm text-zinc-300 hover:bg-zinc-800 focus:border-green-700 focus:outline-none">
+            </select>
+          </label>
+
+        </div>
+
+        <!-- Plant filters: flex-wrap allows filters to move onto another line -->
+        <span id="filterSpn"
+          class="flex flex-wrap items-center gap-2 sm:gap-x-4">
+
+          <label aria-label="category filter">
+            <select name="CategoryFilter" id="CategoryFilter"
+              class="rounded-full p-2 text-sm text-zinc-300 hover:bg-zinc-800 focus:border-green-700 focus:outline-none">
+              <option value="" selected disabled>Filter categories</option>
+            </select>
+          </label>
+
+          <label aria-label="price filter">
+            <select name="price" id="SortPrices"
+              class="rounded-full p-2 text-center text-sm text-zinc-300 hover:bg-zinc-800 focus:border-green-700 focus:outline-none">
+              <option value="" selected disabled>Sort prices</option>
+            </select>
+          </label>
+
+          <button id="clearBtn" type="button"
+            class="flex max-h-9 w-fit items-center justify-center gap-1 whitespace-nowrap rounded-full bg-zinc-800 p-2 text-center text-sm text-zinc-300">
+
+            <img id="ClearFilters" src="data:image/svg+xml,%3csvg%20font-family='-apple-system-body,%20ui-sans-serif,%20-apple-system,%20system-ui,%20&quot;Segoe%20UI&quot;,%20Helvetica,%20&quot;Apple%20Color%20Emoji&quot;,%20Arial,%20sans-serif,%20&quot;Segoe%20UI%20Emoji&quot;,%20&quot;Segoe%20UI%20Symbol&quot;'%20font-weight='400'%20data-d-component='svg'%20fill='none'%20height='100px'%20stroke='currentColor'%20stroke-linecap='round'%20stroke-linejoin='round'%20style='color:rgb(237,%20237,%20237)'%20viewBox='0%200%2024%2024'%20width='100px'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M3%205h18l-7%208v5l-4%202v-7L3%205z'/%3e%3c/svg%3e"
+              class="h-10 rounded-full p-2 transition hover:border-green-700"
+              alt="filter icon">
+
+            Clear filters
+          </button>
+
+        </span>
+
+        <!-- Weather navigation button -->
+        <button id="weatherBtn" class="rounded-full bg-zinc-800">
+          <img id="weatherIcon" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3ccircle%20cx='16'%20cy='7'%20r='3'/%3e%3cpath%20d='M16%201v1.5M22%207h-1.5M20.24%202.76l-1.06%201.06'/%3e%3cpath%20d='M7%2018h10a4%204%200%200%200%20.5-7.97A6%206%200%200%200%206%209.5a4.25%204.25%200%200%200%201%208.5Z'/%3e%3c/svg%3e"
+            class="h-10 rounded-full p-2 transition hover:border-green-700"
+            alt="weather icon">
+        </button>
+
+        <!-- Back home button -->
+        <button id="backHomeBtn"
+          class="hidden rounded-full bg-zinc-800 p-2 text-sm font-medium text-zinc-300 transition hover:border-green-700">
+          ⬅︎ Back home
+        </button>
+
+      </fieldset>
+
+      <!-- Plant actions -->
+      <div class="flex items-center justify-between">
+
+        <span id="addCsvSpn" class="flex flex-wrap items-center gap-3">
+
+          <button id="csvBtn"
+            class="rounded-full bg-zinc-800 p-2 text-sm font-medium text-zinc-300 transition hover:border-green-700">
+            Export in CSV
+          </button>
+
+          <button id="openModal" type="button"
+            class="flex max-h-9 w-fit items-center justify-center gap-1 whitespace-nowrap rounded-full bg-green-500 p-2 text-sm font-semibold text-zinc-950 hover:bg-green-400">
+
+            <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20height='24'%20viewBox='0%200%2024%2024'%20width='24'%20focusable='false'%20aria-hidden='true'%20style='pointer-events:%20none;%20display:%20inherit;%20width:%20100%25;%20height:%20100%25;'%3e%3cpath%20d='M12%203a1%201%200%2000-1%201v7H4a1%201%200%20000%202h7v7a1%201%200%20002%200v-7h7a1%201%200%20000-2h-7V4a1%201%200%2000-1-1Z'%3e%3c/path%3e%3c/svg%3e" alt="add plant icon">
+            Add Plant
+          </button>
+
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- KPI cards: four columns on wide screens, fewer columns on smaller screens -->
+    <section id="KPIs"
+      class="grid w-fit grid-cols-1 gap-4 px-5 sm:grid-cols-2 xl:grid-cols-4">
+
+      <div class="h-fit rounded-xl bg-zinc-900 px-3 py-1 hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">items in stock</p>
+        <span class="itemsInStock mt-2 text-xl font-bold text-green-400">0</span>
+      </div>
+
+      <div class="h-fit rounded-xl bg-zinc-900 px-3 py-1 hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">units in stock</p>
+        <span class="unitsInStock mt-2 text-xl font-bold text-green-400">0</span>
+      </div>
+
+      <div class="h-fit rounded-xl bg-zinc-900 px-3 py-1 hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">inventory value</p>
+        <span class="inventoryValue mt-2 text-xl font-bold text-green-400">0</span>
+      </div>
+
+      <div class="h-fit rounded-xl bg-zinc-900 px-3 py-1 hover:border-green-700">
+        <p class="text-sm font-medium text-zinc-400">in-stock review : less than 5</p>
+        <span id="inStockReview" class="mt-2 text-xl font-bold text-green-400">0</span>
+      </div>
+
+    </section>
+
+  </nav>
+
+  <!-- HOME PAGE -->
+  <main id="homePage" class="">
+
+    <!-- Plant cards: responsive grid with increasing columns on wider screens -->
+    <section id="plantCardsWrapper"
+      class="grid grid-cols-1 gap-3 pt-32 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+
+      <!-- Plant cards displayed dynamically in JavaScript -->
+
+    </section>
+
+    <!-- Add/edit plant modal -->
+    <section id="plantsModal"
+      class="modalWrapper z-10 mx-auto w-full max-w-87.5 space-y-6">
+
+      <form id="creatCardForm" class="modalForm">
+
+        <span>
+          <h2 id="modalTitle" class="modal-title">Add Plant</h2>
+          <small class="msg text-red-700"></small>
+        </span>
+
+        <input type="hidden" id="hiddenId">
+
+        <label class="modal-label">
+          Common Name
+          <input id="nameInpt" type="text"
+            class="modal-input" placeholder="Enter plant name...">
+        </label>
+
+        <label class="modal-label">
+          Scientific Name
+          <input id="ScNameInpt" type="text"
+            class="modal-input" placeholder="Enter scientific name...">
+        </label>
+
+        <label class="modal-label">
+          Description
+          <textarea id="descriptionInpt"
+            class="modal-textarea" placeholder="Add a description..."></textarea>
+        </label>
+
+        <fieldset id="ticketDetails" class="ticket-details">
+
+          <legend id="detailsLegend" class="details-legend">
+            Plant Details
+          </legend>
+
+          <div id="detailsRow" class="details-row">
+
+            <div id="statusItem" class="detail-item">
+              <label class="detail-label">
+                Status
+                <select id="statusSelection" class="detail-select" required>
+                  <option value="" selected disabled>Status ...</option>
+                  <option value="todo">To Do</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="priorityItem" class="detail-item">
+              <label class="detail-label">
+                Priority
+                <select id="prioritySelection" class="detail-select" required>
+                  <option value="" selected disabled>Priority ...</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </label>
+            </div>
+
+          </div>
+
+        </fieldset>
+
+        <span id="modalBtnsSpn" class="modal-btns">
+          <button id="addBtn" type="submit" class="modal-btn">Add</button>
+          <button id="HiddBtn" type="button" class="modal-btn">Hide</button>
+        </span>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <!-- WEATHER PAGE -->
+  <main id="weatherPage" class="hidden px-4  sm:px-6 lg:px-8">
+
+    <!-- Weather content wrapper: centered and limited in width on large screens -->
+    <div class="mx-auto max-w-7xl pt-20 space-y-6">
+
+      <!-- Selected city heading -->
+      <section class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+
+        <div>
+          <h2 id="weatherCityName" class="text-2xl font-bold sm:text-3xl">
+            Weather Overview
+          </h2>
+
+          <p class="text-sm text-zinc-400">
+            Current weather conditions
+          </p>
+        </div>
+
+      </section>
+
+      <!-- Weather overview: one column on mobile, two columns on large screens -->
+      <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+
+        <!-- Current weather card -->
+        <div class="space-y-4 rounded-xl bg-zinc-900 p-5">
+
+          <p class="text-sm font-medium text-zinc-400">Current Weather</p>
+
+          <!-- Current temperature -->
+          <div>
+            <span id="currentTemperature"
+              class="text-5xl font-bold text-green-400">
+              --°C
+            </span>
+          </div>
+
+          <!-- Current weather details -->
+          <div class="grid grid-cols-2 gap-4 border-t border-zinc-800 pt-4">
+
+            <!-- Wind speed -->
+            <div>
+              <p class="text-sm text-zinc-400">Wind Speed</p>
+              <p id="windSpeed" class="mt-1 text-lg font-semibold">--</p>
+            </div>
+
+            <!-- Current precipitation amount -->
+            <div>
+              <p class="text-sm text-zinc-400">Precipitation</p>
+              <p id="precipitation" class="mt-1 text-lg font-semibold">--</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Three-day forecast card -->
+        <div class="space-y-4 rounded-xl bg-zinc-900 p-5">
+
+          <h3 class="font-semibold">3-Day Forecast</h3>
+
+          <!-- Forecast entries will be created dynamically in JavaScript -->
+          <div id="forecastWrapper" class="space-y-3">
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Plant care recommendation -->
+      <section class="space-y-3 rounded-xl bg-zinc-900 p-5">
+
+        <h3 class="font-semibold">Plant Care Recommendation</h3>
+
+        <!-- Recommendation will be updated dynamically according to weather -->
+        <p id="plantCareAdvice" class="text-sm leading-relaxed text-zinc-400">
+          Select a city to receive plant-care advice.
+        </p>
+
+      </section>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

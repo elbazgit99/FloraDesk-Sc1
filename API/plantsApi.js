@@ -5,7 +5,7 @@ export let plantsDb = []
 
 // • Context: In the add form, if the user enters a name that already exists in the list of cards, display an error message
 
-const URL = '/server/plants.json'
+const URL = './server/plants.json'
 // const URL = 'https://6a286a704e1e783349a57e0b.mockapi.io/api/v1/plants'
 
 export async function getData(){
