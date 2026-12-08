@@ -101,3 +101,6 @@ searchCitiesInput.addEventListener('input', (event) => {
   displayCities(filteredCities)
 
 });
+
+
+
