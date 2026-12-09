@@ -287,6 +287,7 @@ export function KPIsStatistics() {
   inStockReview.textContent = inStockReviewHandler.length;
 }
 
+
 function populateCategoryOptions() {
   const selectedCategory = categoryFilter.value;
   const defaultOption = categoryFilter.querySelector("option");
